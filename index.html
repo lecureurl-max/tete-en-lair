@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0f0a1d">
 <title>Tête en l'air</title>
-<meta name="claude:search" content="Jeu d'ambiance à jouer sur un seul téléphone, seul ou en équipes : on choisit une catégorie, on pose le téléphone sur son front et les autres font deviner le mot affiché en une minute. On penche le téléphone vers le bas quand on a trouvé, vers le haut pour passer ; plus le mot est trouvé vite, plus il rapporte de points. Écrans sombres aux couleurs vives, tableau des scores et classement final. Genre jeu de devinettes, mimes et charades.">
+<meta name="claude:search" content="Jeu d'ambiance à jouer sur un seul téléphone, seul ou en équipes : on choisit une catégorie, on pose le téléphone sur son front et les autres font deviner le mot affiché en une minute. On penche le téléphone vers le bas quand on a trouvé, vers le haut pour passer ; plus le mot est trouvé vite, plus il rapporte de points (3, 2 ou 1). Écrans sombres aux couleurs vives, tableau des scores et classement final. Genre jeu de devinettes, mimes et charades.">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Rubik+Mono+One&display=swap">
@@ -133,7 +133,7 @@ details ol{margin:4px 0 0;padding-left:22px}details li{margin:6px 0}
     <div class="lbl">Choisis une catégorie</div>
     <div class="cats" id="cats"></div>
   </div>
-  <p class="muted pts">Points : un mot trouvé en moins d'1 seconde vaut 100 points, puis 10 de moins à chaque seconde (minimum 10). Un mot passé ne rapporte rien.</p>
+  <p class="muted pts">Points : un mot trouvé en moins de 4 secondes vaut 3 points, entre 4 et 7 secondes 2 points, au-delà 1 point. Un mot passé ne rapporte rien.</p>
   <details>
     <summary>Comment jouer</summary>
     <ol>
@@ -179,7 +179,7 @@ details ol{margin:4px 0 0;padding-left:22px}details li{margin:6px 0}
 </section>
 
 <section id="play" class="scr" aria-live="polite">
-  <div class="top"><button class="ghost" id="quit" style="border-color:rgba(15,10,29,.3)">Arrêter</button><span class="mid"><span id="tName"></span><span id="sc">0 pt</span><span class="val" id="val">100</span></span><span class="time" id="tm">60</span></div>
+  <div class="top"><button class="ghost" id="quit" style="border-color:rgba(15,10,29,.3)">Arrêter</button><span class="mid"><span id="tName"></span><span id="sc">0 pt</span><span class="val" id="val">3 points</span></span><span class="time" id="tm">60</span></div>
   <div class="stage"><div id="word"></div><div class="rule" id="rule"></div></div>
   <div class="ctl"><button id="bPass">↑ Passe</button><button id="bOk">Trouvé ↓</button></div>
 </section>
@@ -225,7 +225,8 @@ let dur=store.get('dur',60),mode=store.get('mode','solo'),rounds=store.get('roun
 let teams=store.get('teams',null);if(!Array.isArray(teams)||teams.length<2)teams=[{n:TDEF[0],c:0},{n:TDEF[1],c:1}];
 let game=null,cat=null,state='home',deck=[],res=[],cur='',endAt=0,wordAt=0,tick=null,busy=false,armed=false,z0=0,zs=null,samples=[],sensor=false,lastBeep=-1,wake=null,ac=null;
 const used={};
-const pts=sec=>Math.max(10,100-10*Math.floor(sec));
+const pts=sec=>sec<4?3:sec<7?2:1;
+const plur=n=>n+(n>1?' points':' point');
 const total=r=>r.reduce((s,x)=>s+x.p,0);
 const tName=t=>(t.n||'').trim()||TDEF[t.c];
 $('inv').checked=store.get('inv',false);
@@ -233,7 +234,7 @@ $('inv').onchange=e=>store.set('inv',e.target.checked);
 
 /* accueil */
 const chips=(el,list,val,fmt)=>$(el).innerHTML=list.map(v=>`<button class="chip" data-v="${v}" aria-pressed="${v===val}">${fmt(v)}</button>`).join('');
-const catGrid=el=>$(el).innerHTML=CATS.map(c=>{const b=store.get('bestp.'+c.id,0);return `<button class="cat" data-c="${c.id}" style="--c:${c.c};--ci:${c.i}"><b>${c.n}</b><small>${c.w.split('|').length} mots${b&&el==='cats'?' · record '+b+' pts':''}</small></button>`}).join('');
+const catGrid=el=>$(el).innerHTML=CATS.map(c=>{const b=store.get('best3.'+c.id,0);return `<button class="cat" data-c="${c.id}" style="--c:${c.c};--ci:${c.i}"><b>${c.n}</b><small>${c.w.split('|').length} mots${b&&el==='cats'?' · record '+plur(b):''}</small></button>`}).join('');
 function drawHome(){
   chips('modes',['solo','teams'],mode,v=>v==='solo'?'Solo':'Équipes');
   chips('durs',DURS,dur,v=>v+' s');
@@ -262,7 +263,7 @@ const curTeam=()=>game.teams[game.turn%game.teams.length];
 function board(el){
   const sorted=game.teams.map((t,i)=>({...t,i})).sort((a,b)=>b.s-a.s),max=Math.max(1,...sorted.map(t=>t.s));
   let rk=0,prev=null;
-  $(el).innerHTML=sorted.map((t,k)=>{if(t.s!==prev){rk=k+1;prev=t.s}return `<li class="${t.i===game.last?'me':''}" style="--t:${TCOL[t.c]}"><span class="rk">${rk}</span><span class="dot"></span><span class="nm"><span>${esc(t.n)}</span><span class="bar" style="width:${t.s/max*100}%"></span></span><span class="p">${t.s} pts</span></li>`}).join('');
+  $(el).innerHTML=sorted.map((t,k)=>{if(t.s!==prev){rk=k+1;prev=t.s}return `<li class="${t.i===game.last?'me':''}" style="--t:${TCOL[t.c]}"><span class="rk">${rk}</span><span class="dot"></span><span class="nm"><span>${esc(t.n)}</span><span class="bar" style="width:${t.s/max*100}%"></span></span><span class="p">${t.s} pt${t.s>1?'s':''}</span></li>`}).join('');
 }
 function pickScreen(){
   const n=game.teams.length,t=curTeam();
@@ -275,8 +276,8 @@ $('stopGame').onclick=()=>finalScreen();
 function finalScreen(){
   const s=game.teams.slice().sort((a,b)=>b.s-a.s),top=s.filter(t=>t.s===s[0].s);
   game.last=-1;board('fBoard');
-  if(top.length>1){$('fWin').textContent='Égalité !';$('fWin').style.setProperty('--t','#fff');$('fTxt').textContent=top.map(t=>t.n).join(' et ')+' finissent avec '+s[0].s+' points.'}
-  else{$('fWin').textContent=top[0].n+' gagne !';$('fWin').style.setProperty('--t',TCOL[top[0].c]);$('fTxt').textContent='Avec '+top[0].s+' points.'+(s[1]?' '+(top[0].s-s[1].s)+' points d\'avance sur '+s[1].n+'.':'')}
+  if(top.length>1){$('fWin').textContent='Égalité !';$('fWin').style.setProperty('--t','#fff');$('fTxt').textContent=top.map(t=>t.n).join(' et ')+' finissent avec '+plur(s[0].s)+'.'}
+  else{$('fWin').textContent=top[0].n+' gagne !';$('fWin').style.setProperty('--t',TCOL[top[0].c]);$('fTxt').textContent='Avec '+plur(top[0].s)+'.'+(s[1]?' '+plur(top[0].s-s[1].s)+' d\'avance sur '+s[1].n+'.':'')}
   show('final');beep(523,.15);setTimeout(()=>beep(659,.15),150);setTimeout(()=>beep(784,.3),300);
 }
 $('rematch').onclick=()=>{game.teams.forEach(t=>t.s=0);game.turn=0;game.last=-1;pickScreen()};
@@ -338,7 +339,7 @@ function start(){
 }
 function play(){
   const p=$('play');p.style.setProperty('--c',cat.c);p.style.setProperty('--ci',cat.i);
-  $('rule').textContent=cat.r||'';$('sc').textContent='0 pt';$('tName').textContent=game?curTeam().n:'';
+  $('rule').textContent=cat.r||'';$('sc').textContent='0 point';$('tName').textContent=game?curTeam().n:'';
   show('play');beep(880,.25);buzz(80);next();
   endAt=performance.now()+dur*1000;clearInterval(tick);tick=setInterval(upd,100);upd();
   setTimeout(()=>{if(state==='play'&&!sensor)$('rule').textContent=(cat.r?cat.r+' · ':'')+'Pas de capteurs : utilise les boutons'},1500);
@@ -346,7 +347,7 @@ function play(){
 function upd(){
   const now=performance.now(),left=Math.max(0,Math.ceil((endAt-now)/1000));
   $('tm').textContent=left;$('tm').classList.toggle('low',left<=10);
-  if(!busy)$('val').textContent='Ce mot vaut '+pts((now-wordAt)/1000);
+  if(!busy)$('val').textContent='Ce mot vaut '+plur(pts((now-wordAt)/1000));
   if(left<=5&&left>0&&left!==lastBeep){lastBeep=left;beep(660,.08,'square',.15)}
   if(left===0)finish();
 }
@@ -359,7 +360,7 @@ function fit(){
 function answer(ok){
   if(state!=='play'||busy)return;busy=true;armed=false;
   const p=ok?pts((performance.now()-wordAt)/1000):0;
-  res.push({w:cur,ok,p});$('sc').textContent=total(res)+' pts';
+  res.push({w:cur,ok,p});$('sc').textContent=plur(total(res));
   const f=$('flash');f.innerHTML=ok?`Trouvé !<small>+${p}</small>`:'Passe';f.style.background=ok?'var(--ok)':'var(--pass)';f.classList.add('on');
   ok?(beep(784,.1),setTimeout(()=>beep(1046,.18),90)):beep(220,.25,'triangle');buzz(ok?60:[40,60,40]);
   setTimeout(()=>{f.classList.remove('on');busy=false;if(state==='play')next()},700);
@@ -368,7 +369,7 @@ function finish(){
   clearInterval(tick);if(state!=='play')return;state='end';
   $('flash').classList.remove('on');beep(180,.6,'sawtooth',.2);buzz([200,80,200]);sleepOk();
   const sc=total(res),nb=res.filter(r=>r.ok).length;
-  $('eScore').innerHTML=sc+'<small>pts</small>';
+  $('eScore').innerHTML=sc+'<small>'+(sc>1?'points':'point')+'</small>';
   let txt=(nb===1?'1 mot trouvé':nb+' mots trouvés')+' en '+cat.n;
   if(game){
     const t=curTeam();t.s+=sc;game.last=game.turn%game.teams.length;
@@ -377,8 +378,8 @@ function finish(){
     const over=game.turn>=game.teams.length*rounds;
     $('eBtns').innerHTML=over?'<button class="big" id="toFinal">Voir le classement</button>':`<button class="big" id="toNext">Au tour de ${esc(curTeam().n)}</button><button class="ghost" id="toStop">Arrêter la partie</button>`;
   }else{
-    const best=store.get('bestp.'+cat.id,0);if(sc>best)store.set('bestp.'+cat.id,sc);
-    txt+=sc>best&&sc>0?' · nouveau record !':best?' · record : '+best+' pts':'';
+    const best=store.get('best3.'+cat.id,0);if(sc>best)store.set('best3.'+cat.id,sc);
+    txt+=sc>best&&sc>0?' · nouveau record !':best?' · record : '+plur(best):'';
     $('eTeam').innerHTML='';$('eBoardWrap').hidden=true;
     $('eBtns').innerHTML='<button class="big" id="again">Rejouer</button><button class="ghost" id="home2">Changer de catégorie</button>';
   }
