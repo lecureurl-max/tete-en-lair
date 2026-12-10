@@ -54,12 +54,26 @@ h2{font-size:clamp(24px,6vw,34px)}
 .x{min-width:44px;min-height:44px;border-radius:10px;font-weight:800;color:var(--muted)}
 .add{min-height:44px;border:2px dashed var(--line);border-radius:14px;font-weight:700;color:var(--muted)}
 .cta{margin-top:20px}
-.pts{margin:10px 0 0;font-size:14px}
-details{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
-summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
-details ol{margin:4px 0 0;padding-left:22px}details li{margin:6px 0}
 .opt{display:flex;align-items:center;gap:10px;margin-top:12px;min-height:44px}
 .opt input{width:22px;height:22px;accent-color:#ff4f9a}
+.menu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:8px 0 16px}
+.mbtn{min-height:120px;border-radius:22px;background:var(--t);color:var(--dark);display:flex;flex-direction:column;justify-content:center;gap:6px;padding:18px;text-align:left;box-shadow:inset 0 -7px 0 rgba(0,0,0,.18);transition:transform .12s}
+.mbtn:active{transform:scale(.97)}
+.mbtn b{font:400 clamp(18px,4.6vw,26px)/1.1 var(--display)}
+.mbtn span{font-weight:700;opacity:.8}
+.center{justify-content:center}
+.backb{min-height:44px;padding:0;font-weight:700;color:var(--muted);margin-bottom:10px}
+.wide{width:100%}
+.steps{list-style:none;counter-reset:s;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:12px;align-items:center;background:rgba(255,255,255,.05);border-radius:16px;padding:12px 14px}
+.steps li::before{content:counter(s);grid-row:span 2;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);background:rgba(255,255,255,.1)}
+.steps li.g::before{background:var(--ok);color:var(--dark)}.steps li.o::before{background:var(--pass);color:var(--dark)}
+.steps b{font-size:17px}.steps span{color:var(--muted)}
+.ptable{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ptable div{background:rgba(255,255,255,.05);border-radius:16px;padding:12px;text-align:center}
+.ptable b{display:block;font:400 34px/1 var(--display);color:var(--ok)}
+.ptable span{font-weight:700;font-size:14px;color:var(--muted)}
+@media(max-width:420px){.menu{grid-template-columns:minmax(0,1fr)}.mbtn{min-height:96px}}
 /* tour d'une équipe */
 .turn{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:var(--t);color:var(--dark);font-weight:800}
 .board{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px}
@@ -115,36 +129,53 @@ details ol{margin:4px 0 0;padding-left:22px}details li{margin:6px 0}
 
 <section id="home" class="scr on"><div class="wrap">
   <div class="hero">
-    <div><h1>Tête en l'air</h1><p class="muted">Le téléphone sur ton front, tes potes te font deviner. Plus tu trouves vite, plus tu marques.</p></div>
+    <div><h1>Tête en l'air</h1><p class="muted">Le téléphone sur ton front, tes potes te font deviner.</p></div>
     <div class="sign" aria-hidden="true"><span>GIRAFE</span></div>
   </div>
-  <div class="lbl">Mode de jeu</div>
-  <div class="chips" id="modes"></div>
+  <div class="menu">
+    <button class="mbtn" data-go="solo" style="--t:#ff4f9a"><b>Jouer seul</b><span>Bats ton record</span></button>
+    <button class="mbtn" data-go="teamsScr" style="--t:#4fd8ff"><b>Jouer en équipes</b><span>De 2 à 6 équipes</span></button>
+  </div>
+  <div class="row center"><button class="ghost" data-go="rules">Comment jouer</button><button class="ghost" data-go="settings">Réglages</button></div>
+</div></section>
+
+<section id="solo" class="scr"><div class="wrap">
+  <button class="backb" data-go="home">← Retour</button>
+  <h2>Choisis une catégorie</h2>
+  <div class="cats" id="cats" style="margin-top:16px"></div>
+</div></section>
+
+<section id="teamsScr" class="scr"><div class="wrap">
+  <button class="backb" data-go="home">← Retour</button>
+  <h2>Les équipes</h2>
+  <p class="muted" style="margin:6px 0 14px">Appuie sur un nom pour le changer.</p>
+  <div class="teams" id="teams"></div>
+  <div class="lbl">Combien de tours pour chaque équipe ?</div>
+  <div class="chips" id="rounds"></div>
+  <button class="big cta wide" id="startGame">Lancer la partie</button>
+</div></section>
+
+<section id="rules" class="scr"><div class="wrap">
+  <button class="backb" data-go="home">← Retour</button>
+  <h2>Comment jouer</h2>
+  <ol class="steps">
+    <li><b>Téléphone sur le front</b><span>À l'horizontale, écran tourné vers tes potes. Toi, tu ne vois pas le mot.</span></li>
+    <li><b>Tes potes te font deviner</b><span>Ils décrivent, miment ou chantent, mais sans dire le mot.</span></li>
+    <li class="g"><b>Trouvé ? Penche vers le bas</b><span>Le mot est validé et le suivant arrive.</span></li>
+    <li class="o"><b>Trop dur ? Penche vers le haut</b><span>Tu passes au mot suivant, sans points.</span></li>
+  </ol>
+  <div class="lbl">Les points</div>
+  <div class="ptable"><div><b>3</b><span>moins de 4 s</span></div><div><b>2</b><span>de 4 à 7 s</span></div><div><b>1</b><span>plus de 7 s</span></div></div>
+  <p class="muted" style="margin:14px 0 0">En équipes, chaque équipe joue à son tour. L'équipe qui a le plus de points à la fin gagne.</p>
+  <button class="big cta wide" data-go="home">J'ai compris</button>
+</div></section>
+
+<section id="settings" class="scr"><div class="wrap">
+  <button class="backb" data-go="home">← Retour</button>
+  <h2>Réglages</h2>
   <div class="lbl">Durée d'un tour</div>
   <div class="chips" id="durs"></div>
-  <div id="teamSetup" hidden>
-    <div class="lbl">Équipes</div>
-    <div class="teams" id="teams"></div>
-    <div class="lbl">Tours par équipe</div>
-    <div class="chips" id="rounds"></div>
-    <button class="big cta" id="startGame">Lancer la partie</button>
-  </div>
-  <div id="soloCats">
-    <div class="lbl">Choisis une catégorie</div>
-    <div class="cats" id="cats"></div>
-  </div>
-  <p class="muted pts">Points : un mot trouvé en moins de 4 secondes vaut 3 points, entre 4 et 7 secondes 2 points, au-delà 1 point. Un mot passé ne rapporte rien.</p>
-  <details>
-    <summary>Comment jouer</summary>
-    <ol>
-      <li>Choisis une catégorie et tiens le téléphone à l'horizontale, écran vers tes potes, collé à ton front.</li>
-      <li>Tes potes te font deviner le mot sans le dire (ils le décrivent, le miment ou le chantent).</li>
-      <li>Trouvé : penche le téléphone vers le bas. Tu passes : penche-le vers le haut.</li>
-      <li>En équipes : chaque équipe joue à son tour. Un joueur porte le téléphone, ses coéquipiers font deviner. L'équipe qui a le plus de points à la fin gagne.</li>
-      <li>Sans capteurs (ordinateur…), utilise les boutons ou les flèches du clavier.</li>
-    </ol>
-    <label class="opt"><input type="checkbox" id="inv"> Inverser haut et bas (si ton téléphone réagit à l'envers)</label>
-  </details>
+  <label class="opt"><input type="checkbox" id="inv"> Inverser haut et bas (si ton téléphone réagit à l'envers)</label>
 </div></section>
 
 <section id="pick" class="scr"><div class="wrap">
@@ -221,7 +252,7 @@ const TDEF=['Équipe Rose','Équipe Bleue','Équipe Jaune','Équipe Verte','Équ
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const store={get(k,d){try{const v=localStorage.getItem('tla.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('tla.'+k,JSON.stringify(v))}catch(e){}}};
-let dur=store.get('dur',60),mode=store.get('mode','solo'),rounds=store.get('rounds',2);
+let dur=store.get('dur',60),rounds=store.get('rounds',2);
 let teams=store.get('teams',null);if(!Array.isArray(teams)||teams.length<2)teams=[{n:TDEF[0],c:0},{n:TDEF[1],c:1}];
 let game=null,cat=null,state='home',deck=[],res=[],cur='',endAt=0,wordAt=0,tick=null,busy=false,armed=false,z0=0,zs=null,samples=[],sensor=false,lastBeep=-1,wake=null,ac=null;
 const used={};
@@ -235,20 +266,14 @@ $('inv').onchange=e=>store.set('inv',e.target.checked);
 /* accueil */
 const chips=(el,list,val,fmt)=>$(el).innerHTML=list.map(v=>`<button class="chip" data-v="${v}" aria-pressed="${v===val}">${fmt(v)}</button>`).join('');
 const catGrid=el=>$(el).innerHTML=CATS.map(c=>{const b=store.get('best3.'+c.id,0);return `<button class="cat" data-c="${c.id}" style="--c:${c.c};--ci:${c.i}"><b>${c.n}</b><small>${c.w.split('|').length} mots${b&&el==='cats'?' · record '+plur(b):''}</small></button>`}).join('');
-function drawHome(){
-  chips('modes',['solo','teams'],mode,v=>v==='solo'?'Solo':'Équipes');
-  chips('durs',DURS,dur,v=>v+' s');
-  chips('rounds',ROUNDS,rounds,v=>v+(v>1?' tours':' tour'));
-  $('teamSetup').hidden=mode!=='teams';$('soloCats').hidden=mode==='teams';
-  if(mode==='teams')drawTeams();else catGrid('cats');
-}
 function drawTeams(){
   $('teams').innerHTML=teams.map((t,i)=>`<div class="team" style="--t:${TCOL[t.c]}"><span class="dot"></span><input data-i="${i}" value="${esc(t.n)}" maxlength="20" aria-label="Nom de l'équipe ${i+1}" placeholder="${TDEF[t.c]}"><button class="x" data-rm="${i}" aria-label="Retirer ${esc(tName(t))}" ${teams.length<=2?'disabled style="opacity:.3"':''}>✕</button></div>`).join('')
     +(teams.length<6?'<button class="add" id="addT">+ Ajouter une équipe</button>':'');
+  chips('rounds',ROUNDS,rounds,v=>v+(v>1?' tours':' tour'));
 }
-$('modes').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;mode=b.dataset.v;store.set('mode',mode);drawHome()};
-$('durs').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;dur=+b.dataset.v;store.set('dur',dur);drawHome()};
-$('rounds').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;rounds=+b.dataset.v;store.set('rounds',rounds);drawHome()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(b.dataset.go!=='rules'&&b.dataset.go!=='settings')game=null;show(b.dataset.go)});
+$('durs').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;dur=+b.dataset.v;store.set('dur',dur);chips('durs',DURS,dur,v=>v+' s')};
+$('rounds').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;rounds=+b.dataset.v;store.set('rounds',rounds);drawTeams()};
 $('teams').oninput=e=>{const i=e.target.dataset.i;if(i==null)return;teams[i].n=e.target.value;store.set('teams',teams)};
 $('teams').onclick=e=>{
   if(e.target.id==='addT'){const c=TCOL.findIndex((_,k)=>!teams.some(t=>t.c===k));teams.push({n:TDEF[c],c});}
@@ -285,7 +310,9 @@ $('fHome').onclick=()=>{game=null;show('home')};
 
 function show(id){
   state=id;for(const s of document.querySelectorAll('.scr'))s.classList.toggle('on',s.id===id);
-  if(id==='home')drawHome();
+  if(id==='solo')catGrid('cats');
+  if(id==='teamsScr')drawTeams();
+  if(id==='settings')chips('durs',DURS,dur,v=>v+' s');
   if(id==='ready'){
     $('rTitle').textContent=cat.n;checkRot();
     $('rTeam').innerHTML=game?`<span class="turn" style="--t:${TCOL[curTeam().c]}">${esc(curTeam().n)}</span>`:'';
@@ -327,7 +354,7 @@ function buildDeck(){
   deck=shuffle(fresh);
 }
 $('go').onclick=async()=>{beep(1,.01,'sine',.001);await askSensors();keepAwake();start()};
-$('back').onclick=()=>game?pickScreen():show('home');
+$('back').onclick=()=>game?pickScreen():show('solo');
 function start(){
   buildDeck();res=[];samples=[];busy=false;armed=false;lastBeep=-1;
   state='count';$('count').classList.add('on');let n=3;$('cn').textContent=n;beep(520);
@@ -388,7 +415,7 @@ function finish(){
   show('end');
 }
 $('eBtns').onclick=e=>{const id=e.target.id;
-  if(id==='again')show('ready');else if(id==='home2')show('home');
+  if(id==='again')show('ready');else if(id==='home2')show('solo');
   else if(id==='toNext')pickScreen();else if(id==='toFinal'||id==='toStop')finalScreen();
 };
 $('bOk').onclick=()=>answer(true);
@@ -400,7 +427,6 @@ addEventListener('keydown',e=>{
   else if(e.key==='ArrowUp'){e.preventDefault();answer(false)}
 });
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&state==='play')keepAwake()});
-drawHome();
 }
 </script>
 </body>
