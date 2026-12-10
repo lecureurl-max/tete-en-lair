@@ -6,7 +6,8 @@ Jeu de devinettes à jouer sur un seul téléphone (nom provisoire).
 - Tes potes te font deviner le mot. Une minute pour en trouver un maximum.
 - Penche le téléphone vers le bas : trouvé. Vers le haut : passe.
 - Points : 3 si le mot est trouvé en moins de 4 secondes, 2 entre 4 et 7 secondes, 1 au-delà.
-- De 2 à 6 équipes jouent chacune leur tour, l'équipe qui a le plus de points gagne.
+- On choisit les catégories avant la partie : une manche par catégorie, et dans chaque manche toutes les équipes (de 2 à 6) jouent la même catégorie, chacune à son tour.
+- L'équipe qui a le plus de points à la fin gagne.
 
 Tout le jeu est dans `index.html`. Les polices sont dans `fonts/`.
 
