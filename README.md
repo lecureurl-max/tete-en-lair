@@ -8,6 +8,7 @@ Jeu de devinettes à jouer sur un seul téléphone (nom provisoire).
 - Points : 3 si le mot est trouvé en moins de 4 secondes, 2 entre 4 et 7 secondes, 1 au-delà.
 - On choisit les catégories avant la partie : une manche par catégorie, et dans chaque manche toutes les équipes (de 2 à 6) jouent la même catégorie, chacune à son tour.
 - L'équipe qui a le plus de points à la fin gagne.
+- 9 thèmes visuels au choix (bouton « Thème » sur l'accueil), qu'on peut changer à tout moment.
 
 Tout le jeu est dans `index.html`. Les polices sont dans `fonts/`.
 
