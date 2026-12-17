@@ -11,6 +11,6 @@ Jeu de devinettes à jouer sur un seul téléphone (nom provisoire).
 - 32 catégories de 30 mots : Films, Animaux, Métiers, Objets, Sports, Pays, Mimes, Célébrités, Dessins animés, Chansons, Nourriture, Marques, Jeux vidéo, Séries, Personnages, Lieux, Bruitages, Villes, Monuments, Instruments, Véhicules, Fruits et légumes, Vêtements, Expressions, Fêtes, Corps humain, Émotions, Jeux et jouets, Créatures, Espace, Nature et météo, Danses. Pour Mimes, Chansons, Bruitages et Danses, une règle spéciale s'affiche pendant le tour.
 - 15 thèmes visuels au choix (bouton « Thème » sur l'accueil), qu'on peut changer à tout moment.
 
-Tout le jeu est dans `index.html`. Les polices sont dans `fonts/`.
+Tout le jeu est dans `index.html`. Les polices sont dans `fonts/`, l'icône (pour l'écran d'accueil du téléphone) dans `icons/` avec `manifest.webmanifest`.
 
 Jouer : https://lecureurl-max.github.io/tete-en-lair/ (une fois GitHub Pages activé sur la branche `main`).
