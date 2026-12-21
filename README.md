@@ -4,7 +4,7 @@ Jeu de devinettes à jouer sur un seul téléphone (nom provisoire).
 
 - Choisis une catégorie, mets le téléphone à l'horizontale sur ton front, écran vers tes potes.
 - Tes potes te font deviner le mot. Une minute pour en trouver un maximum.
-- Penche le téléphone vers le bas : trouvé. Vers le haut : passe. Il faut revenir droit entre deux mouvements. La sensibilité se règle dans Réglages (Moins sensible / Normal / Plus sensible), avec un écran « Tester les mouvements » pour essayer.
+- Penche le téléphone vers le bas : trouvé. Vers le haut : passe. Entre deux mouvements, il suffit de tenir le téléphone immobile un court instant, à peu près droit : cette position devient la nouvelle position de repos, même si la tête est un peu en avant ou en arrière. La sensibilité se règle dans Réglages (Moins sensible / Normal / Plus sensible), avec un écran « Tester les mouvements » pour essayer.
 - Points : 3 si le mot est trouvé en moins de 4 secondes, 2 entre 4 et 7 secondes, 1 au-delà.
 - On choisit les catégories avant la partie. Les équipes (de 2 à 6) jouent chacune à leur tour ; à chaque nouvelle équipe, la catégorie change, tirée au hasard parmi celles choisies, et chaque équipe finit par jouer toutes les catégories (sauf avec 2 catégories et un nombre pair d'équipes, où chaque équipe garde la sienne).
 - Les mots arrivent dans le désordre, et ceux déjà sortis ne reviennent pas d'une partie à l'autre tant qu'il en reste assez dans la catégorie.
