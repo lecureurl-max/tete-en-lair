@@ -6,7 +6,8 @@ Jeu de devinettes à jouer sur un seul téléphone (nom provisoire).
 - Tes potes te font deviner le mot. Une minute pour en trouver un maximum.
 - Penche le téléphone vers le bas : trouvé. Vers le haut : passe. Il faut revenir droit entre deux mouvements. La sensibilité se règle dans Réglages (Moins sensible / Normal / Plus sensible), avec un écran « Tester les mouvements » pour essayer.
 - Points : 3 si le mot est trouvé en moins de 4 secondes, 2 entre 4 et 7 secondes, 1 au-delà.
-- On choisit les catégories avant la partie : une manche par catégorie, et dans chaque manche toutes les équipes (de 2 à 6) jouent la même catégorie, chacune à son tour.
+- On choisit les catégories avant la partie. Les équipes (de 2 à 6) jouent chacune à leur tour ; à chaque nouvelle équipe, la catégorie change, tirée au hasard parmi celles choisies, et chaque équipe finit par jouer toutes les catégories (sauf avec 2 catégories et un nombre pair d'équipes, où chaque équipe garde la sienne).
+- Les mots arrivent dans le désordre, et ceux déjà sortis ne reviennent pas d'une partie à l'autre tant qu'il en reste assez dans la catégorie.
 - L'équipe qui a le plus de points à la fin gagne.
 - 32 catégories de 30 mots : Films, Animaux, Métiers, Objets, Sports, Pays, Mimes, Célébrités, Dessins animés, Chansons, Nourriture, Marques, Jeux vidéo, Séries, Personnages, Lieux, Bruitages, Villes, Monuments, Instruments, Véhicules, Fruits et légumes, Vêtements, Expressions, Fêtes, Corps humain, Émotions, Jeux et jouets, Créatures, Espace, Nature et météo, Danses. Pour Mimes, Chansons, Bruitages et Danses, une règle spéciale s'affiche pendant le tour.
 - 15 thèmes visuels au choix (bouton « Thème » sur l'accueil), qu'on peut changer à tout moment.
