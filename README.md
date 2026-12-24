@@ -10,8 +10,8 @@ Jeu de devinettes à jouer sur un seul téléphone (nom provisoire).
 - Pas envie de choisir ? Sur l'écran des catégories, règle le nombre voulu et touche « Au hasard » : le jeu les tire pour toi.
 - Les mots arrivent dans le désordre, et ceux déjà sortis ne reviennent pas d'une partie à l'autre tant qu'il en reste assez dans la catégorie.
 - L'équipe qui a le plus de points à la fin gagne.
-- 200 catégories de 50 mots (10 000 mots, aucun en double), rangées en familles qui s'ouvrent et se ferment ; « Tout prendre » choisit toute une famille.
-- « C'est pour qui ? » : Ado, Adulte, Daron ou Tout. Le jeu ne montre et ne tire que les catégories adaptées, avec une famille « Spécial … » en premier. Les catégories d'alcool, de séduction ou de soirée arrosée ne sont pas proposées aux ados.
+- 60 catégories grand public de 50 mots (3 000 mots, aucun en double), rangées en familles qui s'ouvrent et se ferment ; « Tout prendre » choisit toute une famille.
+- « C'est pour qui ? » : Ado, Adulte, Daron ou Tout. Le jeu ne montre et ne tire que les catégories adaptées, avec une famille « Spécial … » en premier. La catégorie Bar et cocktails n'est pas proposée aux ados.
 - Certaines catégories affichent une règle pendant le tour (mimer, chanter, imiter une voix, ou « l'idée suffit » pour les phrases).
 - 15 thèmes visuels au choix (bouton « Thème » sur l'accueil), qu'on peut changer à tout moment. Chaque thème a son décor animé (neige, étoiles, projecteurs, feuilles…), coupé pendant qu'on joue et si le téléphone demande moins d'animations.
 
